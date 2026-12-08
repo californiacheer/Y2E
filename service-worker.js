@@ -1,9 +1,9 @@
-// Fast open: pages wait at most 3 seconds for the network, then show the saved copy
+// Fast open: pages wait at most 1.5 seconds for the network, then show the saved copy
 // (the newer version still downloads in the background for next time).
 // Images are saved once and reused. Only complete downloads are ever saved.
 const CACHE_NAME = 'y2k-app-v202612010123';
 const CORE_ASSETS = ["./", "./index.html", "./manifest.json"];
-const WAIT_MS = 3000;
+const WAIT_MS = 1500;
 self.addEventListener('install', (event) => {
   self.skipWaiting();
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => Promise.all(CORE_ASSETS.map((u) => cache.add(new Request(u, {cache:'reload'})).catch(() => {})))));
